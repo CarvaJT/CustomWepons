@@ -1,0 +1,17 @@
+# true = a arma existe. false = desaparece do menu e do comando.
+ativa: true
+nome: "<gradient:#f5d44e:#3a48c8><bold>Cimitarra da Meia-Noite</bold></gradient>"
+descricao:
+  - "<gray>Lâmina curva da cor da noite, dentes no dorso e guarda de ouro."
+# Como luta: espada (golpe varrido), martelo (golpe de queda) ou normal.
+tipo: espada
+durabilidade: 2031
+# Valores totais, iguais aos da espada de netherite. Só contam para armas dadas depois de mudares.
+dano: 8
+velocidade: 1.6
+inquebravel: false
+brilho: false
+# Exemplo:  encantamentos: { sharpness: 5, looting: 3 }
+encantamentos: {}
+# true = o plugin deixa de repor o modelo.json e a textura.png originais desta arma.
+aparencia-propria: false
