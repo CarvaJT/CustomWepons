@@ -1,0 +1,19 @@
+name: CustomWepons
+version: '1.4'
+main: com.spkf.customwepons.CustomWepons
+api-version: '26.2'
+author: spkf
+description: Armas custom com modelo 3D, uma pasta por arma dentro de Wepons.
+commands:
+  customweponsadmin:
+    description: Abre o baú com todas as armas custom.
+    usage: /CustomWeponsAdmin
+    permission: customwepons.admin
+  wepons:
+    description: Abre o menu das armas custom.
+    usage: /wepons [dar|lista|reload|pack]
+    aliases: [armas, weapons]
+permissions:
+  customwepons.admin:
+    description: Usar o menu e dar armas.
+    default: op

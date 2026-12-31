@@ -1,0 +1,17 @@
+# true = a arma existe. false = desaparece do menu e do comando.
+ativa: true
+nome: "<gradient:#dadbe0:#4a4954><bold>Espada Negra</bold></gradient>"
+descricao:
+  - "<gray>Lâmina larga, preta, com a prata a romper por baixo."
+# Como luta: espada (golpe varrido), martelo (golpe de queda) ou normal.
+tipo: espada
+durabilidade: 2031
+# Valores totais, iguais aos da espada de netherite. Só contam para armas dadas depois de mudares.
+dano: 8
+velocidade: 1.6
+inquebravel: false
+brilho: false
+# Exemplo:  encantamentos: { sharpness: 5, looting: 3 }
+encantamentos: {}
+# true = o plugin deixa de repor o modelo.json e a textura.png originais desta arma.
+aparencia-propria: false

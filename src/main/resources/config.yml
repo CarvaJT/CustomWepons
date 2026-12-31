@@ -1,0 +1,23 @@
+# O resource pack é o que faz as armas aparecerem em 3D. O plugin cria-o sozinho
+# a partir da pasta Wepons e pede a cada jogador que entra para o instalar.
+resource-pack:
+  # false = não pede nada (cada jogador mete o CustomWeponsPack.zip à mão)
+  enviar: true
+  # Texto da janela que aparece ao entrar.
+  mensagem: "Este server tem armas custom em 3D. Queres instalar o pack para as veres?"
+  # true = quem recusar o pack é expulso
+  obrigatorio: false
+
+  # De onde os jogadores descarregam o pack. O repositório tem de ser PÚBLICO.
+  # Quando mudares armas, mete lá o novo plugins/CustomWepons/CustomWeponsPack.zip.
+  # O plugin compara os dois e avisa na consola se forem diferentes. "" = não usar o GitHub.
+  github: "https://raw.githubusercontent.com/CarvaJT/CustomWepons/main/CustomWeponsPack.zip"
+
+  # Se o GitHub falhar, o plugin tenta mandar o ficheiro pela porta do server e depois
+  # por esta porta. 0 = sem esta reserva.
+  porta: 8163
+  # Vazio = usa o mesmo endereço com que o jogador entrou no server.
+  endereco: ""
+
+  # Outro link direto para o zip. Com isto preenchido, nada do resto é usado.
+  url: ""

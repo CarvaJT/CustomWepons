@@ -1,0 +1,18 @@
+# true = a arma existe. false = desaparece do menu e do comando.
+ativa: true
+nome: "<gradient:#dde3e5:#9a4f58><bold>Martelo de Guerra</bold></gradient>"
+descricao:
+  - "<gray>Pedra branca, cintas de ferro e um espigão."
+  - "<dark_gray>Quanto maior a queda, maior o estrago."
+# Como luta: espada (golpe varrido), martelo (golpe de queda) ou normal.
+tipo: martelo
+durabilidade: 500
+# Valores totais, iguais aos da mace do jogo. Só contam para armas dadas depois de mudares.
+dano: 6
+velocidade: 0.6
+inquebravel: false
+brilho: false
+# Exemplo:  encantamentos: { density: 5, wind_burst: 3 }
+encantamentos: {}
+# true = o plugin deixa de repor o modelo.json e a textura.png originais desta arma.
+aparencia-propria: false
