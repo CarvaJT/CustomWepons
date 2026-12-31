@@ -3,7 +3,7 @@ ativa: true
 nome: "<gradient:#dadbe0:#4a4954><bold>Espada Negra</bold></gradient>"
 descricao:
   - "<gray>Lâmina larga, preta, com a prata a romper por baixo."
-# Como luta: espada (golpe varrido), martelo (golpe de queda) ou normal.
+# Como luta: espada (golpe varrido), martelo (golpe de queda), machado (parte escudos) ou normal.
 tipo: espada
 durabilidade: 2031
 # Valores totais, iguais aos da espada de netherite. Só contam para armas dadas depois de mudares.

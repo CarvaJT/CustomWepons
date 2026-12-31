@@ -7,14 +7,18 @@ import io.papermc.paper.datacomponent.item.Weapon;
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.registry.TypedKey;
+import io.papermc.paper.registry.keys.tags.BlockTypeTagKeys;
 import io.papermc.paper.registry.set.RegistrySet;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.util.TriState;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.block.BlockType;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -188,8 +192,15 @@ public final class Armas {
     /** Dá ao item neutro o que faz dele uma arma: não empilha, gasta-se, repara-se. */
     private static void tornarArma(ItemStack item, Tipo tipo, int durabilidade) {
         item.setData(DataComponentTypes.MAX_STACK_SIZE, 1);
-        item.setData(DataComponentTypes.WEAPON, Weapon.weapon().itemDamagePerAttack(1));
-        item.setData(DataComponentTypes.TOOL, Tool.tool().damagePerBlock(tipo.gastoPorBloco).canDestroyBlocksInCreative(false));
+        item.setData(DataComponentTypes.WEAPON, Weapon.weapon()
+            .itemDamagePerAttack(tipo.gastoPorGolpe).disableBlockingForSeconds(tipo.quebraEscudo));
+        Tool.Builder ferramenta = Tool.tool().damagePerBlock(tipo.gastoPorBloco).canDestroyBlocksInCreative(false);
+        if (tipo == Tipo.MACHADO) {
+            Registry<BlockType> blocos = RegistryAccess.registryAccess().getRegistry(RegistryKey.BLOCK);
+            if (blocos.hasTag(BlockTypeTagKeys.MINEABLE_AXE)) // 9 = velocidade da netherite
+                ferramenta.addRule(Tool.rule(blocos.getTag(BlockTypeTagKeys.MINEABLE_AXE), 9f, TriState.TRUE));
+        }
+        item.setData(DataComponentTypes.TOOL, ferramenta);
         if (durabilidade == 0) return;
         item.setData(DataComponentTypes.MAX_DAMAGE, durabilidade);
         item.setData(DataComponentTypes.DAMAGE, 0);
@@ -214,7 +225,7 @@ public final class Armas {
         if (Pattern.compile("(?m)^tipo:").matcher(yml).find()) return yml;
         Matcher m = MATERIAL_ANTIGO.matcher(yml);
         if (!m.find()) return yml;
-        String novo = "# Como luta: espada (golpe varrido), martelo (golpe de queda) ou normal.\ntipo: "
+        String novo = "# Como luta: espada (golpe varrido), martelo (golpe de queda), machado (parte escudos) ou normal.\ntipo: "
             + Tipo.deMaterialAntigo(m.group(1)).name().toLowerCase(Locale.ROOT);
         return yml.substring(0, m.start()) + novo + yml.substring(m.end());
     }

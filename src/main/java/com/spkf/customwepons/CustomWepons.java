@@ -60,6 +60,7 @@ public final class CustomWepons extends JavaPlugin {
         // O plugin.yml regista tudo em minúsculas; isto acrescenta o nome com maiúsculas às sugestões do chat.
         getServer().getCommandMap().getKnownCommands().put(COMANDO_ADMIN, getCommand(COMANDO_ADMIN));
         getServer().getPluginManager().registerEvents(new Combate(this), this);
+        getServer().getPluginManager().registerEvents(new Machado(this), this);
         getServer().getPluginManager().registerEvents(new Oficina(this), this);
         getServer().getPluginManager().registerEvents(new Escuta(this), this);
     }

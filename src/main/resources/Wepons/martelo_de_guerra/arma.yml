@@ -4,7 +4,7 @@ nome: "<gradient:#dde3e5:#9a4f58><bold>Martelo de Guerra</bold></gradient>"
 descricao:
   - "<gray>Pedra branca, cintas de ferro e um espigão."
   - "<dark_gray>Quanto maior a queda, maior o estrago."
-# Como luta: espada (golpe varrido), martelo (golpe de queda) ou normal.
+# Como luta: espada (golpe varrido), martelo (golpe de queda), machado (parte escudos) ou normal.
 tipo: martelo
 durabilidade: 500
 # Valores totais, iguais aos da mace do jogo. Só contam para armas dadas depois de mudares.

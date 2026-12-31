@@ -3,7 +3,7 @@ ativa: true
 nome: "<gradient:#64409b:#ec96fa><bold>Presa do Eclipse</bold></gradient>"
 descricao:
   - "<gray>Duas presas de cristal com a luz do eclipse presa no meio."
-# Como luta: espada (golpe varrido), martelo (golpe de queda) ou normal.
+# Como luta: espada (golpe varrido), martelo (golpe de queda), machado (parte escudos) ou normal.
 tipo: espada
 durabilidade: 2031
 # Valores totais, iguais aos da espada de netherite. Só contam para armas dadas depois de mudares.
