@@ -1,5 +1,5 @@
 name: CustomWepons
-version: '1.7'
+version: '1.7.1'
 main: com.spkf.customwepons.CustomWepons
 api-version: '26.2'
 author: spkf

@@ -144,6 +144,8 @@ public final class Armas {
         Path ficheiro = exigir(p, "arma.yml");
         String texto = Files.readString(ficheiro);
         String migrado = migrar(texto);
+        // Mudou de nome na 1.7.1. Só mexe se ainda lá estiver o nome de origem.
+        if (id.equals("foice_dos_deuses")) migrado = migrado.replace("<bold>Foice dos Deuses</bold>", "<bold>Foice Galática</bold>");
         if (!migrado.equals(texto)) Files.writeString(ficheiro, migrado);
         YamlConfiguration yml = ler(ficheiro.toFile());
         if (!yml.getBoolean("ativa", true)) return null;

@@ -1,6 +1,6 @@
 # true = a arma existe. false = desaparece do menu e do comando.
 ativa: true
-nome: "<gradient:#ffe08a:#7aa8f0><bold>Foice dos Deuses</bold></gradient>"
+nome: "<gradient:#ffe08a:#7aa8f0><bold>Foice Galática</bold></gradient>"
 descricao:
   - "<gray>Um sol de ouro a segurar uma lâmina de céu estrelado."
   - "<dark_gray>Parte escudos como um machado."
